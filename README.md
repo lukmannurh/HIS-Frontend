@@ -1,70 +1,55 @@
-# Getting Started with Create React App
+# Hamlet Information System — Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React frontend for the Hamlet Information System (HIS), a community report
+management app with hoax-checking support. It talks to the HIS backend API
+(see the `HIS-Backend` repository) through `src/services/api.js`.
 
-## Available Scripts
+## Tech stack
 
-In the project directory, you can run:
+From `package.json`:
 
-### `npm start`
+- React 19 + React Router 7, bootstrapped with Create React App (`react-scripts` 5)
+- Material UI 6 (`@mui/material`, `@mui/icons-material`, `@mui/x-date-pickers`) with Emotion
+- Axios for API calls, `jwt-decode` for reading the auth token
+- Chart.js with `react-chartjs-2` for dashboard charts
+- Bootstrap 5, `react-icons`, `react-paginate`, `html2pdf.js`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Pages
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+From `src/pages/`:
 
-### `npm test`
+- `LandingPage`, `Login`, `Register` — public entry and authentication
+- `Dashboard` — summary charts
+- `Reports`, `CreateReport`, `EditReport`, `ReportDetail` — report list (admin and user tables), creation, editing, and detail
+- `Archives` — archived reports with detail modal and delete dialog
+- `UserManagement` — user list, create user, edit role, delete user
+- `Profile` — view and edit profile
+- `NotFound`, `Unauthorized` — fallback pages
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Route guards live in `src/components/Routes/` (`PrivateRoute`,
+`ProtectedRoute`); auth and theme state in `src/context/` (`AuthContext`,
+`ThemeContext`); navigation in `src/components/Navbar/`.
 
-### `npm run build`
+## Run locally
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The dev server runs on http://localhost:3000 and proxies API requests to
+`http://localhost:3000` as configured by the `proxy` field in `package.json`;
+adjust it to point at a running HIS backend.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Scripts
 
-### `npm run eject`
+- `npm start` — development server
+- `npm run build` — production build into `build/`
+- `npm test` — test runner (watch mode)
+- `npm run lint` / `npm run lint:fix` — ESLint over `.js`/`.jsx` files
+- `npm run format` — Prettier over `src/`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Deployment files
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The repository includes a `Dockerfile` and a `Jenkinsfile` for container and
+CI builds.
