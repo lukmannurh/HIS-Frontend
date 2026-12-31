@@ -10,7 +10,7 @@
     "@mui/icons-material": "^6.4.1",
     "@mui/material": "^6.4.1",
     "@mui/x-date-pickers": "^8.8.0",
-    "@mui/x-date-pickers-pro": "^8.8.0",
+    "@mui/x-date-pickers-pro": "^9.20.0",
     "axios": "^1.7.9",
     "bootstrap": "^5.3.3",
     "chart.js": "^4.4.8",
